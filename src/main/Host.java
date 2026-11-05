@@ -221,6 +221,7 @@ public class Host implements AutoCloseable {
 								if (cat != 0 || user.getPowerLevel() > 0) {
 									String id = String.valueOf(this.postnum[cat]++);
 									this.posts[cat].put(id, new Post(user, title, content, this.posts[cat].getLocation()));
+									Files.write(Path.of("data/postnum.mdt"), ByteHelper.toBytes(this.postnum));
 									code = 200; response = id;
 								}
 							}
