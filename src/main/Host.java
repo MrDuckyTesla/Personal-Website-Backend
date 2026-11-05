@@ -49,7 +49,8 @@ public class Host implements AutoCloseable {
 		this.server = HttpServer.create(new InetSocketAddress(port), 0);
 		
 		if (Files.exists(Path.of("data/postnum.mdt"))) {
-			this.postnum = new ByteHelper(Files.readAllBytes(Path.of("data/postnum.mdt"))).readIntArr();
+			try {this.postnum = new ByteHelper(Files.readAllBytes(Path.of("data/postnum.mdt"))).readIntArr();}
+			catch(Exception e) {e.printStackTrace(); Files.write(Path.of("data/postnum.mdt"), ByteHelper.toBytes(this.postnum));}
 		}
 		
 		this.server.createContext("/api/test", exchange -> {
