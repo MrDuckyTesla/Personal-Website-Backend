@@ -1,0 +1,14 @@
+name: Website Backend Deployment
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, linux, x64, backend]
+    
+    steps:
+      - name: deploy
+        run: echo "implement this later"
+    
