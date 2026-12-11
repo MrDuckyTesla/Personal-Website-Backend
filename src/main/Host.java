@@ -29,7 +29,7 @@ public class Host implements AutoCloseable {
 	private final ChunkedDB<State> states;
 	private final ChunkedDB<StringSerializeWrapper> gitIDs;
 	private final HttpServer server;
-	private int[] postnum = new int[4];
+	private int[] postnum = new int[5];
 
 	@SuppressWarnings("resource")
 	public Host(int port) throws IOException {
@@ -41,6 +41,7 @@ public class Host implements AutoCloseable {
 		this.posts[1] = new ChunkedDB<>(512, "data/posts/main/", protoPost);
 		this.posts[2] = new ChunkedDB<>(512, "data/posts/politics/", protoPost);
 		this.posts[3] = new ChunkedDB<>(512, "data/posts/help/", protoPost);
+		this.posts[4] = new ChunkedDB<>(512, "data/posts/secret/", protoPost);
 		
 		this.users = new ChunkedDB<>(128, "data/users/", protoUser);
 		this.gitIDs = new ChunkedDB<>(128, "data/links/github/", new StringSerializeWrapper(""));
@@ -98,7 +99,7 @@ public class Host implements AutoCloseable {
 				
 				user = state.getUser();
 				
-				String clientID = "Ov23liQOvNxULB7rtaVH";
+				final String clientID = "Ov23liQOvNxULB7rtaVH";
 				String clientSecret = new String(Files.readAllBytes(Paths.get("gitsecret.txt")), StandardCharsets.UTF_8);
 				
 				String bodyGit =
